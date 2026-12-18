@@ -17,6 +17,8 @@ public class AutomapperProfiles : Profile
         CreateMap<IngredientDTO, Ingredient>();
         CreateMap<IngredientUpdateDTO, Ingredient>();
         CreateMap<RecipeUpdateDTO, Recipe>();
+        CreateMap<RecipeIngredientUpdateDTO, RecipeIngredient>();
+        CreateMap<RecipeIngredient,RecipeIngredientUpdateDTO>();
 
     }
 }
