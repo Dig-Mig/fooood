@@ -33,16 +33,15 @@ public class RecipeService : IRecipeService
         return await _repository.PostRecipe(recipe);
     }
     
-
-    public async Task<Recipe?> UpdateRecipeById(int id, RecipeUpdateDTO recipeUpdates)
+    public async Task<Recipe?> UpdateRecipeById( RecipeDTO recipeUpdates)
     {
-        var recipe = await _repository.GetRecipeById(id);
+        var recipe = await _repository.GetRecipeById(recipeUpdates.Id);
         if (recipe == null) return null;
-        var newRecipe = _mapper.Map<RecipeUpdateDTO,Recipe>(recipeUpdates, recipe);
+        var newRecipe = _mapper.Map<RecipeDTO,Recipe>(recipeUpdates, recipe);
         var Updatedrecipe = await _repository.UpdateRecipe(newRecipe);
         return  Updatedrecipe;
     }
-
+    
     public async Task<int?> DeleteRecipeById(int id)
     {
         var recipe = await _repository.GetRecipeById(id);

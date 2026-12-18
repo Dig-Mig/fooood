@@ -38,18 +38,19 @@ namespace FOODappAPI.Controllers
         
         // POST api/<api>
         [HttpPost]
-        public async Task<IActionResult> Post([FromBody] RecipeUpdateDTO recipeUpdateDTO)
+        public async Task<IActionResult> Post([FromBody] RecipeDTO recipeDTO)
         {
-            var recipe = _mapper.Map<Recipe>(recipeUpdateDTO); 
+            var recipe = _mapper.Map<Recipe>(recipeDTO); 
             var result =  _recipeService.CreateRecipe(recipe);
             return result == null ? Problem() : Ok();
         }
+        
 
         // Put api/<api>/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(int id, [FromBody] RecipeUpdateDTO recipeUpdateDtoDTO)
+        public async Task<IActionResult> Put([FromBody] RecipeDTO recipeDTO)
         {
-            var recipe = await _recipeService.UpdateRecipeById(id, recipeUpdateDtoDTO);
+            var recipe = await _recipeService.UpdateRecipeById(recipeDTO);
             return recipe == null ? NotFound() : Ok(_mapper.Map<RecipeDTO>(recipe));
         }
 

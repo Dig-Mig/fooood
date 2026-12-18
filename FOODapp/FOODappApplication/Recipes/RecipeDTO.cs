@@ -18,6 +18,7 @@ public class RecipeDTO
 
 public class RecipeIngredientDTO
 {
+    public int Id { get; set; }
     public IngredientDTO ingredient { get; set; }
     public int Amount { get; set; }
 }

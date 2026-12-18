@@ -24,7 +24,16 @@ public class RecipeRepository : IRecipeRepository
 
     public async Task<Recipe> PostRecipe(Recipe recipe)
     {
-        await _context.Recipes.AddAsync(recipe);
+ 
+        if (recipe.Id != 0) 
+            _context.Recipes.Update(recipe);
+        else{
+            foreach (var recipeIngredient in recipe.RecipeIngredients)
+            {
+                recipeIngredient.Ingredient = null;
+            }
+             await _context.Recipes.AddAsync(recipe);
+        }
         await _context.SaveChangesAsync();
         return recipe;
     }

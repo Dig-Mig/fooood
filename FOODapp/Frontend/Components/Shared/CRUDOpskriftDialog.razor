@@ -1,0 +1,102 @@
+@using DataAcessLayer.Models
+@using FOODappApplication.Ingredients
+@inject NavigationManager NavManager
+@inject FoodRepo _foodrepo
+<MudDialog>
+    <DialogContent>
+        <MudButton Variant="Variant.Filled" Color="Color.Error" OnClick="SletOpskift" >SLET</MudButton>
+        <MudForm>
+            <MudTextField Required="true" Label="Navn" @bind-Value="OpskiftSkalOprettes.Name"></MudTextField>
+            <MudTextField Label="Link" @bind-Value="OpskiftSkalOprettes.Link"></MudTextField>
+            <MudTextField Required="true" Label="Beskrivelse" @bind-Value="OpskiftSkalOprettes.Description"></MudTextField>
+            <MudTextField Required="true" Label="Potioner" @bind-Value="OpskiftSkalOprettes.Servings"></MudTextField>
+            <MudStack Row="true">
+                <MudAutocomplete SearchFunc="Search" ToStringFunc="x => x?.Name" @bind-Value="ValgterIngredient"></MudAutocomplete>
+                <MudNumericField @bind-Value="mængde"></MudNumericField>
+                <MudButton OnClick="TilføjIngredients">Tilføj</MudButton>
+            </MudStack>
+            <MudTable T="RecipeIngredientDTO" Items="@OpskiftSkalOprettes.RecipeIngredients">
+                <HeaderContent>
+                    <MudTh>Navn</MudTh>
+                    <MudTh>Mængde</MudTh>
+                    <MudTh></MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd DataLabel="Navn">@context.ingredient.Name</MudTd>
+                    <MudTd DataLabel="Mængde">
+                        <MudNumericField @bind-Value="@context.Amount"></MudNumericField>
+                    </MudTd>
+                </RowTemplate>
+            </MudTable>
+        </MudForm>
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton Color="Color.Primary" OnClick="Gem">Gem</MudButton>
+    </DialogActions>
+
+</MudDialog>
+
+@code {
+    
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; }
+    [Parameter]
+    public RecipeDTO OpskiftSkalOprettes { get; set; } = new();
+    private List<IngredientDTO> ingredientser = new();
+    private IngredientDTO ValgterIngredient = new();
+    private int mængde;
+    
+    protected override async Task OnInitializedAsync()
+    {
+        if (OpskiftSkalOprettes.Id == 0 )
+        {
+            OpskiftSkalOprettes.RecipeIngredients = new List<RecipeIngredientDTO>();
+        }
+       
+        ingredientser = await _foodrepo.getIngredients();
+    }
+    
+    private async Task<IEnumerable<IngredientDTO>> Search(string value, CancellationToken token)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return ingredientser;
+        }
+        return ingredientser.Where(x=>x.Name.ToLower().Contains(value.ToLower()));
+    }
+
+    private void TilføjIngredients()
+    {
+        if (ValgterIngredient == null)
+        {
+            return;
+        }
+        
+        OpskiftSkalOprettes.RecipeIngredients.Add(new RecipeIngredientDTO
+        {
+            ingredient =  ValgterIngredient,
+            Amount = mængde
+        });
+        ValgterIngredient = null;
+        mængde = 0;
+    }
+
+    private async Task Gem()
+    {
+        var result = await _foodrepo.OpretRecipes(OpskiftSkalOprettes);
+        MudDialog.Close(DialogResult.Ok(result));
+        
+    }
+    
+    
+    private async Task SletOpskift()
+    {
+        var result = await _foodrepo.sletRecipe(OpskiftSkalOprettes.Id);
+        if (result)
+        {
+            NavManager.NavigateTo("/Opskrifter");
+        }
+    }
+
+}

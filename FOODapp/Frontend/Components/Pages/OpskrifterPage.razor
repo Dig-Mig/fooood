@@ -1,0 +1,28 @@
+@page "/Opskrifter"
+@using Frontend.Components.Shared
+@inject IDialogService DialogService
+@inject FoodRepo _foodrepo
+<h3>Opskrifter</h3>
+<MudButton Variant="Variant.Filled" OnClick="OpenOpretDialog">Opret</MudButton>
+@foreach(var  item in _recipes)
+{<MudButton Href="@($"/Opskrift/{item.Id}")">@item.Name</MudButton>}
+
+
+@code {
+    private List<RecipeDTO> _recipes = new List<RecipeDTO>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _recipes = await _foodrepo.GetRecipes();
+    }
+
+    private Task OpenOpretDialog()
+    {
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+
+         return DialogService.ShowAsync<CRUDOpskriftDialog>();
+        
+    }
+
+}
+

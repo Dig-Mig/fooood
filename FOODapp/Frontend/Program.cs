@@ -1,11 +1,13 @@
 using Frontend.Components;
+using Frontend.Reposetory;
 using MudBlazor.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddMudServices();
-
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<FoodRepo>();
 
 // Add services to the container.
 builder.Services.AddRazorComponents()

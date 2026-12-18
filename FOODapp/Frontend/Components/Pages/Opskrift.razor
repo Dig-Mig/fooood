@@ -1,0 +1,52 @@
+@page "/Opskrift/{ID:int}"
+@inject FoodRepo _FoodRepo
+@inject IDialogService DialogService
+<MudStack Row="true">
+<MudText Typo="Typo.h2">@_recipe.Name</MudText>
+
+<MudButton OnClick="openRetDialog" Variant="Variant.Filled" >Ret</MudButton>
+</MudStack>
+<MudText Typo="Typo.body1">@_recipe.Description</MudText>
+<MudButton Href="@_recipe.Link" Typo="Typo.body1">@_recipe.Link</MudButton>
+<MudText >Potioner: @_recipe.Servings</MudText>
+
+<MudTable T="RecipeIngredientDTO" Items="@_recipe.RecipeIngredients">
+    <HeaderContent>
+        <MudTh>Navn</MudTh>
+        <MudTh>Mængde</MudTh>
+        <MudTh></MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="Navn">@context.ingredient.Name</MudTd>
+        <MudTd DataLabel="Mængde">@context.Amount
+        </MudTd>
+    </RowTemplate>
+</MudTable>
+
+@code {
+    [Parameter]
+    public int ID {get; set;}
+    private RecipeDTO _recipe = new RecipeDTO();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _recipe = await _FoodRepo.getRecipe(ID);
+    }
+
+    private async Task openRetDialog()
+    {
+        var parameters = new DialogParameters<CRUDOpskriftDialog> {{x=>x.OpskiftSkalOprettes, _recipe}};
+        var dialog = await DialogService.ShowAsync<CRUDOpskriftDialog>(parameters);
+        var result = await dialog.Result;
+        if (!result.Canceled )
+        {
+            if ((bool)result.Data)
+                _recipe = await _FoodRepo.getRecipe(ID);
+            else
+                DialogService.ShowMessageBoxAsync("fejl", "fejl");
+
+        }
+        
+    }
+
+}
