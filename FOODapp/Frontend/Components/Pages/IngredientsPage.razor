@@ -1,0 +1,42 @@
+@page "/Ingredientser"
+@using FOODappApplication.Ingredients
+@inject FoodRepo _foodrepo
+@inject IDialogService DialogService
+<h3>Ingredientser</h3>
+<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="()=>OpenCRUDIngredientDialog()" >Opret</MudButton>
+
+@foreach (var ingredient in _ingredients)
+{
+    <MudStack>
+    <MudButton OnClick="()=>OpenCRUDIngredientDialog(ingredient)">@ingredient.Name</MudButton>
+    </MudStack>
+}
+
+@code {
+    private List<IngredientDTO> _ingredients = new List<IngredientDTO>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _ingredients = await _foodrepo.getIngredients();
+    }
+
+
+    private async Task OpenCRUDIngredientDialog(IngredientDTO? item = null)
+    {
+        item ??= new IngredientDTO();
+        var parameters = new DialogParameters<CRUDIngrediatDialog> {{x=>x.Ingrediant, item }};
+        var dialog = await DialogService.ShowAsync<CRUDIngrediatDialog>(parameters);
+        var result = await dialog.Result;
+        if (!result.Canceled )
+        {
+            if ((bool)result.Data)
+                _ingredients = await _foodrepo.getIngredients();
+            else
+                DialogService.ShowMessageBoxAsync("fejl", "fejl");
+
+        }
+    }
+    
+    
+    
+}

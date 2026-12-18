@@ -25,9 +25,18 @@ public class IngredientsRepository: IIngredientsRepository
     
     public async Task<Ingredient> PostIngredient(Ingredient ingredient)
     {
-        _context.Ingredients.Add(ingredient);
+        Ingredient savedIngredient = null;
+        if (ingredient.Id != 0)
+        {
+            savedIngredient =  _context.Ingredients.Update(ingredient).Entity;
+        }
+        else
+        {
+         
+            savedIngredient = _context.Ingredients.Add(ingredient).Entity;
+        }
         await _context.SaveChangesAsync();
-        return ingredient;
+        return savedIngredient;
     }
     
     public async Task<Ingredient?> UpdateIngredient(Ingredient ingredient)

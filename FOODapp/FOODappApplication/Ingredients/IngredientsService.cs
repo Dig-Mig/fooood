@@ -24,7 +24,7 @@ public class IngredientsService: IIngredientsService
         return  ingredient;
     }
 
-    public async Task<Ingredient> CreateIngredient(IngredientUpdateDTO ingredientUpdateDTO)
+    public async Task<Ingredient> CreateIngredient(IngredientDTO ingredientUpdateDTO)
     {   
         var ingredient = _mapper.Map<Ingredient>(ingredientUpdateDTO);
         return await _repository.PostIngredient(ingredient);

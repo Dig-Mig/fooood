@@ -37,7 +37,7 @@ namespace FOODappAPI.Controllers
 
         // POST api/<api>
         [HttpPost]
-        public async Task<IActionResult> Post([FromBody] IngredientUpdateDTO ingredientDTO)
+        public async Task<IActionResult> Post([FromBody] IngredientDTO ingredientDTO)
         {
             var ingredient =  _ingredientsService.CreateIngredient(ingredientDTO);
             return ingredient == null ? Problem() : NoContent();

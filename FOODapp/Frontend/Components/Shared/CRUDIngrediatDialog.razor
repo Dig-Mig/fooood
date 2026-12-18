@@ -1,0 +1,38 @@
+@using DataAcessLayer.Models
+@using FOODappApplication.Ingredients
+@inject FoodRepo _foodrepo
+<MudDialog>
+    <DialogContent>
+        <MudButton Variant="Variant.Filled" Color="Color.Error"  OnClick="SletIngrediant">SLET</MudButton>
+        <MudForm>
+            <MudTextField Label="Navn" @bind-Value="Ingrediant.Name"></MudTextField>
+        </MudForm>
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton Color="Color.Primary" OnClick="Gem">Gem</MudButton>
+    </DialogActions>
+
+</MudDialog>
+
+@code {
+    
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; }
+    [Parameter]
+    public IngredientDTO Ingrediant { get; set; } = new();
+    
+    private async Task Gem()
+    {
+        var result = await _foodrepo.PostIngredient(Ingrediant);
+        MudDialog.Close(DialogResult.Ok(result));
+        
+    }
+
+    private async Task SletIngrediant()
+    {
+        var result = await _foodrepo.DeleteIngredient(Ingrediant.Id);
+        MudDialog.Close(DialogResult.Ok(result));
+    }
+
+}
