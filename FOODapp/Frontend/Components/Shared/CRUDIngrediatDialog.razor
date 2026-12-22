@@ -7,6 +7,7 @@
         <MudForm>
             <MudTextField Label="Navn" @bind-Value="Ingrediant.Name"></MudTextField>
             <MudCheckBox Label="Væske" @bind-Value="Ingrediant.Flued" ></MudCheckBox>
+            <MudNumericField bind-Value="Ingrediant.StockAmount"></MudNumericField>
         </MudForm>
     </DialogContent>
 

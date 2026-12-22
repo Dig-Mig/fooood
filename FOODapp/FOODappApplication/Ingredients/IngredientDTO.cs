@@ -7,4 +7,6 @@ public class IngredientDTO
     
     public bool Flued { get; set; }
     
+    public int StockAmount { get; set; }
+    
 }
