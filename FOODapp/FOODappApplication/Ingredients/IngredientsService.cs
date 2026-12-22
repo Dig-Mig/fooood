@@ -43,14 +43,7 @@ public class IngredientsService: IIngredientsService
         
     }
     
-    public async Task<Ingredient?> UpdateIngredientById(int id, IngredientUpdateDTO ingredientUpdates)
-    {
-        var ingredient = await _repository.GetIngredientById(id);
-        if (ingredient == null) return null;
-
-        if (ingredientUpdates.Name is not null) ingredient.Name = ingredientUpdates.Name;
-        return await _repository.UpdateIngredient(ingredient);
-    }
+    
     
     
 

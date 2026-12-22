@@ -6,7 +6,7 @@
 
 <MudButton OnClick="openRetDialog" Variant="Variant.Filled" >Ret</MudButton>
 </MudStack>
-<MudText Typo="Typo.body1">@_recipe.Description</MudText>
+<MudMarkdown Value="@_recipe.Description" ></MudMarkdown>
 <MudButton Href="@_recipe.Link" Typo="Typo.body1">@_recipe.Link</MudButton>
 <MudText >Potioner: @_recipe.Servings</MudText>
 

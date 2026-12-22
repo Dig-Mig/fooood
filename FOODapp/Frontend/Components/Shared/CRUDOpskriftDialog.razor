@@ -8,7 +8,7 @@
         <MudForm>
             <MudTextField Required="true" Label="Navn" @bind-Value="OpskiftSkalOprettes.Name"></MudTextField>
             <MudTextField Label="Link" @bind-Value="OpskiftSkalOprettes.Link"></MudTextField>
-            <MudTextField Required="true" Label="Beskrivelse" @bind-Value="OpskiftSkalOprettes.Description"></MudTextField>
+            <MudTextField Sizing="InputSizing.Auto" Lines="3" Required="true" Label="Beskrivelse" @bind-Value="OpskiftSkalOprettes.Description"></MudTextField>
             <MudTextField Required="true" Label="Potioner" @bind-Value="OpskiftSkalOprettes.Servings"></MudTextField>
             <MudStack Row="true">
                 <MudAutocomplete SearchFunc="Search" ToStringFunc="x => x?.Name" @bind-Value="ValgterIngredient"></MudAutocomplete>

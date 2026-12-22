@@ -1,11 +1,14 @@
 using Frontend.Components;
 using Frontend.Reposetory;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using MudBlazor;
 using MudBlazor.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddMudServices();
+builder.Services.AddMudMarkdownServices();
 builder.Services.AddHttpClient();
 builder.Services.AddScoped<FoodRepo>();
 

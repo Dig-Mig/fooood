@@ -43,14 +43,7 @@ namespace FOODappAPI.Controllers
             return ingredient == null ? Problem() : NoContent();
         }
 
-        // PUT api/<api>/5
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Put(int id, [FromBody] IngredientUpdateDTO ingredientDTO)
-        {
-            var ingredient = await _ingredientsService.UpdateIngredientById(id, ingredientDTO);
-            
-            return ingredient == null ? NotFound() : NoContent();
-        }
+
 
         // DELETE api/<api>/5
         [HttpDelete("{id}")]
