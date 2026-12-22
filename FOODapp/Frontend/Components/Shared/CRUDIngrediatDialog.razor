@@ -6,6 +6,7 @@
         <MudButton Variant="Variant.Filled" Color="Color.Error"  OnClick="SletIngrediant">SLET</MudButton>
         <MudForm>
             <MudTextField Label="Navn" @bind-Value="Ingrediant.Name"></MudTextField>
+            <MudCheckBox Label="Væske" @bind-Value="Ingrediant.Flued" ></MudCheckBox>
         </MudForm>
     </DialogContent>
 

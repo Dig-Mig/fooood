@@ -27,6 +27,9 @@ namespace DataAcessLayer.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("Fluid")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -108,13 +111,13 @@ namespace DataAcessLayer.Migrations
 
             modelBuilder.Entity("DataAcessLayer.Models.MealPlan", b =>
                 {
-                    b.HasOne("DataAcessLayer.Models.Recipe", "recipe")
+                    b.HasOne("DataAcessLayer.Models.Recipe", "Recipe")
                         .WithMany()
                         .HasForeignKey("RecipeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("recipe");
+                    b.Navigation("Recipe");
                 });
 
             modelBuilder.Entity("DataAcessLayer.Models.RecipeIngredient", b =>

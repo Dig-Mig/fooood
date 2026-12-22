@@ -8,5 +8,6 @@ public class Ingredient
     
     [Required]
     public string Name { get; set; }
-    
+    [Required]
+    public bool Fluid { get; set; }
 }
