@@ -45,12 +45,12 @@ namespace DataAcessLayer.Migrations
                     b.Property<DateOnly>("Date")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("recipeId")
+                    b.Property<int>("RecipeId")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("recipeId");
+                    b.HasIndex("RecipeId");
 
                     b.ToTable("MealPlans");
                 });
@@ -99,8 +99,7 @@ namespace DataAcessLayer.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IngredientId")
-                        .IsUnique();
+                    b.HasIndex("IngredientId");
 
                     b.HasIndex("RecipeId");
 
@@ -111,7 +110,7 @@ namespace DataAcessLayer.Migrations
                 {
                     b.HasOne("DataAcessLayer.Models.Recipe", "recipe")
                         .WithMany()
-                        .HasForeignKey("recipeId")
+                        .HasForeignKey("RecipeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -121,8 +120,8 @@ namespace DataAcessLayer.Migrations
             modelBuilder.Entity("DataAcessLayer.Models.RecipeIngredient", b =>
                 {
                     b.HasOne("DataAcessLayer.Models.Ingredient", "Ingredient")
-                        .WithOne("RecipeIngredient")
-                        .HasForeignKey("DataAcessLayer.Models.RecipeIngredient", "IngredientId")
+                        .WithMany()
+                        .HasForeignKey("IngredientId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -135,12 +134,6 @@ namespace DataAcessLayer.Migrations
                     b.Navigation("Ingredient");
 
                     b.Navigation("Recipe");
-                });
-
-            modelBuilder.Entity("DataAcessLayer.Models.Ingredient", b =>
-                {
-                    b.Navigation("RecipeIngredient")
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("DataAcessLayer.Models.Recipe", b =>

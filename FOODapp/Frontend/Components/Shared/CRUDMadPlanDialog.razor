@@ -1,0 +1,56 @@
+@using DataAcessLayer.Models
+@using FOODappApplication.Ingredients
+@using FOODappApplication.Mealplans
+@inject FoodRepo _foodrepo
+<MudDialog>
+    <DialogContent>
+        <MudForm>
+            <MudDatePicker Required="true" Label="Dato" @bind-Date="MealPlanDateAsDateTime" ></MudDatePicker>
+            <MudAutocomplete ToStringFunc="x=>x?.Name" Required="true" SearchFunc="Search" @bind-Value="MealPlan.Recipe" ></MudAutocomplete>
+            <MudButton OnClick="Gem" >Gem</MudButton>
+        </MudForm>
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton Color="Color.Primary" OnClick="Gem">Gem</MudButton>
+    </DialogActions>
+
+</MudDialog>
+
+@code {
+    
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; }
+    private MealPlanDto MealPlan { get; set; } =new MealPlanDto(){Date = DateOnly.FromDateTime(DateTime.Now)};
+    private RecipeDTO ValgteOpskrift { get; set; }
+
+    private DateTime? MealPlanDateAsDateTime
+    {
+        get => MealPlan?.Date.ToDateTime(TimeOnly.MinValue);
+        set => MealPlan.Date = value.HasValue ? DateOnly.FromDateTime(value.Value) : DateOnly.FromDateTime(DateTime.Now);
+    }
+    
+    private List<RecipeDTO> _recipes = new List<RecipeDTO>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _recipes = await _foodrepo.GetRecipes();
+    }
+
+    private async Task Gem()
+    {
+
+        var result = await _foodrepo.OpretMealplan(MealPlan);
+        MudDialog.Close(DialogResult.Ok(result));
+    }
+    
+    private async Task<IEnumerable<RecipeDTO>> Search(string value, CancellationToken token)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return _recipes;
+        }
+        return _recipes.Where(x=>x.Name.ToLower().Contains(value.ToLower()));
+    }
+
+}

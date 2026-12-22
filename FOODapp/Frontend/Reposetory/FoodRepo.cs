@@ -1,4 +1,5 @@
 using FOODappApplication.Ingredients;
+using FOODappApplication.Mealplans;
 using FOODappApplication.Recipes;
 using Newtonsoft.Json;
 
@@ -109,5 +110,27 @@ public class FoodRepo
             return false;
         }
     }
-    
+
+    public async Task<List<MealPlanDto>> GetMealPlans()
+    {
+        List<MealPlanDto> output = new List<MealPlanDto>();
+        
+        var responce = await _client.GetAsync("api/MealPlan");
+        if (responce.IsSuccessStatusCode)
+        {
+            output = await responce.Content.ReadFromJsonAsync<List<MealPlanDto>>();
+        }
+        
+        return output;
+    }
+    public async Task<bool> OpretMealplan(MealPlanDto mealPlan)
+    {
+        
+        var responce = await _client.PostAsync("api/MealPlan", JsonContent.Create(mealPlan));
+        if (responce.IsSuccessStatusCode)
+        {
+            return true;
+        }
+        return false;
+    }
 }

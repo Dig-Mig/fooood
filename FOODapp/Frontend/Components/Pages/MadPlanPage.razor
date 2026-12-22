@@ -1,6 +1,28 @@
 @page "/Madplan"
+@using FOODappApplication.Mealplans
+@inject FoodRepo _FoodRepo
+@inject IDialogService DialogService
 <h3>MadPlanPage</h3>
 <MudText>æalsdfkælasdfkæladsfæklasdfæklasdfkæasdfkæafsd</MudText>
+<MudButton OnClick="OpenOpretDialog"   Variant="Variant.Filled"> Opret </MudButton>
+@foreach (var meal in meals)
+{   
+    <MudText>@meal.Date  @meal.Recipe.Name</MudText>
+}
+
 @code {
     
+    private List<MealPlanDto> meals = new List<MealPlanDto>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        meals =await _FoodRepo.GetMealPlans();
+    }
+    
+    private Task OpenOpretDialog()
+    {
+
+        return DialogService.ShowAsync<CRUDMadPlanDialog>();
+        
+    }
 }

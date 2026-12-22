@@ -9,10 +9,10 @@
 
     <ItemGroup>
       <PackageReference Include="MudBlazor" Version="9.15.0" />
+      <PackageReference Include="MudBlazor.Markdown" Version="9.15.0" />
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Helper\" />
       <Folder Include="wwwroot\lib\" />
     </ItemGroup>
 

@@ -25,4 +25,10 @@ public class MealPlanController : ControllerBase
         var result = await _mealPlanService.getAllMealPlans();
         return result;
     }
+    [HttpPost]
+    public async Task<int> Post([FromBody] MealPlanDto mealPlanDto)
+    {
+        var result = await _mealPlanService.MakeMealPlan(mealPlanDto);
+        return result;
+    }
 }

@@ -21,4 +21,10 @@ public class MealPlanService : IMealPlanService
         var result = await _repository.GetMealPlan();
         return _mapper.Map<List<MealPlan>, List<MealPlanDto>>( result);
     }
+
+    public Task<int> MakeMealPlan(MealPlanDto madplanDto)
+    {
+        var mealplan = _mapper.Map<MealPlan>(madplanDto);
+        return _repository.MakeMealPlan(mealplan);
+    }
 }

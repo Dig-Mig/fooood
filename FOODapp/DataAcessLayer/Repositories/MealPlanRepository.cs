@@ -36,9 +36,19 @@ public class MealPlanRepository : IMealPlanRepository
 
     public async Task<int> MakeMealPlan(MealPlan madplan)
     {
-        var result =  await _context.MealPlans.AddAsync(madplan);
+        MealPlan result;
+        if (madplan.Id == 0)
+        {
+            madplan.Recipe = null;
+            result = (await _context.MealPlans.AddAsync(madplan)).Entity;
+        }
+        else
+        {
+            result =  _context.MealPlans.Update(madplan).Entity;
+        }
+
         await _context.SaveChangesAsync();
-        return result.Entity.Id;
+        return result.Id;
     }
 
     public async Task<bool> DeleteMealPlan(MealPlan madplan)
